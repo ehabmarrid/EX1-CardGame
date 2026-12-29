@@ -1,0 +1,63 @@
+name: EX1
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  LocationManager:
+    path: LocationManager
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+fileGroups:
+  - Locations
+targets:
+  EX1:
+    type: application
+    platform: iOS
+    sources: [EX1]
+    dependencies:
+      - package: LocationManager
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ehabmarrid.EX1
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: EX1/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+  EX1Tests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [EX1Tests]
+    dependencies:
+      - target: EX1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ehabmarrid.EX1Tests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+  EX1UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [EX1UITests]
+    dependencies:
+      - target: EX1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ehabmarrid.EX1UITests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  EX1:
+    build:
+      targets:
+        EX1: all
+    test:
+      targets:
+        - EX1Tests
+        - EX1UITests
